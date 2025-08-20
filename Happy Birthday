@@ -1,0 +1,73 @@
+import React from "react";
+import { motion } from "framer-motion";
+import Confetti from "react-confetti";
+
+const CONFIG = {
+  celebrantName: "Zainab",
+  birthdayDate: "22 August",
+  message:
+    "Happy Birthday, Zainab! 🎂💖 May your life always be filled with love, joy and endless success."
+};
+
+export default function BirthdayPage() {
+  // get window size for confetti
+  const [dimensions, setDimensions] = React.useState({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  });
+
+  React.useEffect(() => {
+    const handleResize = () =>
+      setDimensions({ width: window.innerWidth, height: window.innerHeight });
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  return (
+    <div className="relative h-screen bg-gradient-to-b from-pink-200 to-yellow-100 overflow-hidden flex flex-col items-center justify-center">
+      {/* 🎊 Fireworks Confetti */}
+      <Confetti width={dimensions.width} height={dimensions.height} />
+
+      {/* 🎈 Balloons Animation */}
+      {[...Array(10)].map((_, i) => (
+        <motion.div
+          key={i}
+          initial={{ y: "-100vh", x: Math.random() * window.innerWidth }}
+          animate={{ y: "100vh" }}
+          transition={{
+            duration: 8 + Math.random() * 5,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+          className="absolute text-4xl"
+        >
+          🎈
+        </motion.div>
+      ))}
+
+      {/* 🎂 Birthday Cake */}
+      <motion.div
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 1 }}
+        className="text-8xl mb-6 drop-shadow-lg"
+      >
+        🎂
+      </motion.div>
+
+      {/* 💌 Birthday Card */}
+      <motion.div
+        initial={{ opacity: 0, y: 100 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.5 }}
+        className="bg-white p-6 rounded-2xl shadow-2xl text-center w-80"
+      >
+        <h1 className="text-3xl font-bold text-pink-600">Happy Birthday 🎉</h1>
+        <p className="mt-3 text-gray-700">{CONFIG.message}</p>
+        <p className="mt-2 font-semibold text-purple-600">
+          {CONFIG.celebrantName} — {CONFIG.birthdayDate}
+        </p>
+      </motion.div>
+    </div>
+  );
+}
